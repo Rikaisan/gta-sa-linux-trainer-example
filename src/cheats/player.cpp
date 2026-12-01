@@ -5,8 +5,8 @@
 
 namespace Trainer {
     namespace Player {    
-        uintptr_t HEALTH_LOCATION = 0x502af88;
-        uintptr_t ARMOR_LOCATION = 0x502af90;
+        uintptr_t HEALTH_LOCATION = 0x492b488;
+        uintptr_t ARMOR_LOCATION = 0x492b490;
         uintptr_t MONEY_LOCATION = 0xb7ce50;
         uintptr_t MONEY_ANIM_1_LOCATION = 0xb7ce54;
         uintptr_t MONEY_ANIM_2_LOCATION = 0xbaa430;
