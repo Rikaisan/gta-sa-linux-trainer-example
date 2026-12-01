@@ -5,11 +5,10 @@
 
 namespace Trainer {
     namespace Player {    
-        uintptr_t HEALTH_LOCATION = 0x492b488;
-        uintptr_t ARMOR_LOCATION = 0x492b490;
+        uintptr_t HEALTH_LOCATION = 0x6c4b358;
+        uintptr_t ARMOR_LOCATION = HEALTH_LOCATION + 0x8;
         uintptr_t MONEY_LOCATION = 0xb7ce50;
-        uintptr_t MONEY_ANIM_1_LOCATION = 0xb7ce54;
-        uintptr_t MONEY_ANIM_2_LOCATION = 0xbaa430;
+        uintptr_t MONEY_ANIM_LOCATION = MONEY_LOCATION + 0x4;
     
         void printState(pid_t pid) {
             float_t health = Trainer::getValue<float_t>(pid, HEALTH_LOCATION);
@@ -29,8 +28,7 @@ namespace Trainer {
         bool setMoneyInstant(pid_t pid, int32_t value) {
             bool success = true;
             if(!modifyValue(pid, MONEY_LOCATION, value)) success = false;
-            if(!modifyValue(pid, MONEY_ANIM_1_LOCATION, value)) success = false;
-            if(!modifyValue(pid, MONEY_ANIM_2_LOCATION, value)) success = false;
+            if(!modifyValue(pid, MONEY_ANIM_LOCATION, value)) success = false;
             return success;
         }
     }
