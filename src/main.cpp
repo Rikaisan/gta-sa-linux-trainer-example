@@ -59,11 +59,15 @@ int main(int argc, char* argv[]) {
             }
 
             if ((strcmp(argv[2], "on") == 0)) {
-                Trainer::Weapons::enableInfiniteAmmo(gta_sa_pid);
-                printf("Infinite ammo enabled!\n");
+                if (Trainer::Weapons::enableInfiniteAmmo(gta_sa_pid))
+                    printf("Infinite ammo enabled!\n");
+                else
+                    printf("Infinite ammo already enabled!\n");
             } else if ((strcmp(argv[2], "off") == 0)) {
-                Trainer::Weapons::disableInfiniteAmmo(gta_sa_pid);
-                printf("Infinite ammo disabled!\n");
+                if (Trainer::Weapons::disableInfiniteAmmo(gta_sa_pid))
+                    printf("Infinite ammo disabled!\n");
+                else
+                    printf("Infinite ammo already disabled!\n");
             } else {
                 printf("Enables/Disables infinite ammo\n");
                 printf("Usage: ammo <on|off>\n");
