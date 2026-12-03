@@ -1,41 +1,72 @@
 #include "process.hpp"
 #include <cstdio>
 #include <cstdlib>
-#include <cerrno>
 #include <sys/uio.h>
+#include <filesystem>
+#include <fstream>
 
-#include "util.hpp"
-
-
-// Not working at the moment (even with sudo), program code is protected, so will need to attach to the proces with ptrace, probably.
 namespace Trainer {    
-	bool getBytes(pid_t pid, uintptr_t location, uint8_t* buffer, size_t size) {
-        struct iovec local[1], remote[1];
-        local->iov_base = buffer;
-        local->iov_len = size;
-        remote->iov_base = (uint8_t*)location;
-        remote->iov_len = size;
-        int nread = process_vm_readv(pid, local, 1, remote, 1, 0);
-        if (nread == -1) {
-            printf("Error while reading address: %p\n", (uint8_t*)location);
-            printErrorMeaning(errno);
-            return false;
+	std::optional<std::vector<uint8_t>> getBytes(pid_t pid, uintptr_t location, size_t len) {
+        auto memPath = std::filesystem::path("/proc") / std::to_string(pid) / "mem";
+        std::ifstream stream = std::ifstream(memPath, std::ios_base::in | std::ios_base::binary);
+        if (stream.is_open()) {
+            stream.seekg(location);
+            if (stream.fail()) {
+                stream.close();
+                return {};
+            }
+    
+            auto buffer = std::vector<uint8_t>();
+            buffer.reserve(len);
+    
+            for (size_t i = 0; i < len; i++)
+                buffer.push_back(stream.get());
+            
+            stream.close();
+    
+            return buffer;
         }
-        return true;
+        return {};
     }
 
-    bool setBytes(pid_t pid, uintptr_t location, uint8_t* newValue, size_t size) {
-        struct iovec local[1], remote[1];
-        local->iov_base = newValue;
-        local->iov_len = size;
-        remote->iov_base = (uint8_t*)location;
-        remote->iov_len = size;
-        int nwrite = process_vm_writev(pid, local, 1, remote, 1, 0);
-        if (nwrite == -1) {
-            printf("Error while writing address: %p\n", (uint8_t*)location);
-            printErrorMeaning(errno);
-            return false;
+    bool setBytes(pid_t pid, uintptr_t location, const uint8_t* bytes, size_t len) {
+        auto memPath = std::filesystem::path("/proc") / std::to_string(pid) / "mem";
+        auto stream = std::ofstream(memPath, std::ios_base::out | std::ios_base::binary);
+        if (stream.is_open()) {
+            stream.seekp(location);
+            if (stream.fail()) {
+                stream.close();
+                return false;
+            }
+
+            auto iter = bytes;
+            for (size_t i = 0; i < len; i++)
+                stream.put(*iter++);
+            
+            stream.close();
+    
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    bool fillBytes(pid_t pid, uintptr_t location, uint8_t byte, size_t times) {
+        auto memPath = std::filesystem::path("/proc") / std::to_string(pid) / "mem";
+        auto stream = std::ofstream(memPath, std::ios_base::out | std::ios_base::binary);
+        if (stream.is_open()) {
+            stream.seekp(location);
+            if (stream.fail()) {
+                stream.close();
+                return false;
+            }
+
+            for (size_t i = 0; i < times; i++)
+                stream.put(byte);
+            
+            stream.close();
+    
+            return true;
+        }
+        return false;
     }
 }
