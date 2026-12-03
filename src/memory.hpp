@@ -6,6 +6,11 @@
 
 #include "util.hpp"
 
+/*
+    These functions only work on the heap! If we try to overwrite the
+    game's code they will fail. For modifying the game's code, look at
+    `process.cpp`
+*/
 namespace Trainer {
     template <typename T>
     T getValue(pid_t pid, uintptr_t location) {

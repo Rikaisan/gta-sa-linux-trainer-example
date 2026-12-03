@@ -5,6 +5,11 @@
 #include <filesystem>
 #include <fstream>
 
+/*
+    If we want to modify the game code instead of its heap, we need to
+    modify its mem file directly. Surprisingly, this does not require
+    any special root permissions or ptrace attached.
+*/
 namespace Trainer {    
 	std::optional<std::vector<uint8_t>> getBytes(pid_t pid, uintptr_t location, size_t len) {
         auto memPath = std::filesystem::path("/proc") / std::to_string(pid) / "mem";
