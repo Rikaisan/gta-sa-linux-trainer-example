@@ -3,7 +3,10 @@
 
 namespace Trainer {
 	namespace Weapons {
-        bool enableInfiniteAmmo(pid_t pid);
-        bool disableInfiniteAmmo(pid_t pid);
+        namespace InfiniteAmmo {        
+            bool enable(pid_t pid);
+            bool disable(pid_t pid);
+            bool isEnabled(pid_t pid);
+        }
     }
 }
