@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
     pid_t gta_sa_pid = pidResult.value();
     
     if (argc <= 1) {
-        printf("Usage: trainer <ammo|imoney|money|state> [options]\n");
+        printf("Usage: trainer <dupammo|infammo|imoney|money|state> [options]\n");
     } else {
         if (strcmp(argv[1], "state") == 0) {
             Trainer::Player::printState(gta_sa_pid);
@@ -51,10 +51,10 @@ int main(int argc, char* argv[]) {
                 printf("Couldn't modify money!\n");
                 return 3;
             }
-        } else if (strcmp(argv[1], "ammo") == 0) {
+        } else if (strcmp(argv[1], "infammo") == 0) {
             if (argc < 3) {
                 printf("Enables/Disables infinite ammo\n");
-                printf("Usage: ammo <on|off>\n");
+                printf("Usage: infammo <on|off>\n");
                 return 2;
             }
 
@@ -70,6 +70,28 @@ int main(int argc, char* argv[]) {
                     printf("Infinite ammo already disabled!\n");
             } else {
                 printf("Enables/Disables infinite ammo\n");
+                printf("Usage: ammo <on|off>\n");
+                return 2;
+            }
+        } else if (strcmp(argv[1], "dupammo") == 0) {
+            if (argc < 3) {
+                printf("Enables/Disables duplicate ammo\n");
+                printf("Usage: dupammo <on|off>\n");
+                return 2;
+            }
+
+            if ((strcmp(argv[2], "on") == 0)) {
+                if (Trainer::Weapons::DuplicateAmmo::enable(gta_sa_pid))
+                    printf("Duplicate ammo enabled!\n");
+                else
+                    printf("Duplicate ammo already enabled!\n");
+            } else if ((strcmp(argv[2], "off") == 0)) {
+                if (Trainer::Weapons::DuplicateAmmo::disable(gta_sa_pid))
+                    printf("Duplicate ammo disabled!\n");
+                else
+                    printf("Duplicate ammo already disabled!\n");
+            } else {
+                printf("Enables/Disables duplicate ammo\n");
                 printf("Usage: ammo <on|off>\n");
                 return 2;
             }
