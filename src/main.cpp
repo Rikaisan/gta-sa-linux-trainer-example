@@ -1,8 +1,6 @@
+#include <print>
 #include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <stdio.h>
-#include <sys/uio.h>
+#include <sys/types.h>
 
 #include "cheats/player.hpp"
 #include "cheats/weapons.hpp"
@@ -12,87 +10,92 @@ int main(int argc, char* argv[]) {
     auto pidResult = Trainer::getTargetPid();
 
     if (!pidResult.has_value()) {
-        printf("GTA San Andreas not open or not found.\n");
+        std::println("GTA San Andreas not open or not found.");
         return 1;
     }
 
-    pid_t gta_sa_pid = pidResult.value();
-    
+    pid_t pid = pidResult.value();
+
     if (argc <= 1) {
-        printf("Usage: trainer <dupammo|infammo|imoney|money|state> [options]\n");
+        std::println("Usage: trainer <dupammo|infammo|imoney|money|state> [options]");
     } else {
-        if (strcmp(argv[1], "state") == 0) {
-            Trainer::Player::printState(gta_sa_pid);
-        } else if (strcmp(argv[1], "money") == 0) {
+        std::string_view cmd = argv[1];
+        if (cmd == "state") {
+            Trainer::Player::printState(pid);
+        } else if (cmd == "money") {
             if (argc < 3) {
-                printf("Sets the player money\n");
-                printf("Usage: money <amount>\n");
+                std::println("Sets the player money");
+                std::println("Usage: money <amount>");
                 return 2;
             }
 
             int32_t amount = atoi(argv[2]);
-            if(Trainer::Player::setMoney(gta_sa_pid, amount)) {
-                printf("Money set!\n");
+            if(Trainer::Player::setMoney(pid, amount)) {
+                std::println("Money set!");
             } else {
-                printf("Couldn't modify money!\n");
+                std::println("Couldn't modify money!");
                 return 3;
             }
-        } else if (strcmp(argv[1], "imoney") == 0) {
+        } else if (cmd == "imoney") {
             if (argc < 3) {
-                printf("Sets the player money and skips the rolling animation\n");
-                printf("Usage: imoney <amount>\n");
+                std::println("Sets the player money and skips the rolling animation");
+                std::println("Usage: imoney <amount>");
                 return 2;
             }
 
             int32_t amount = atoi(argv[2]);
-            if(Trainer::Player::setMoneyInstant(gta_sa_pid, amount)) {
-                printf("Money set!\n");
+            if(Trainer::Player::setMoneyInstant(pid, amount)) {
+                std::println("Money set!");
             } else {
-                printf("Couldn't modify money!\n");
+                std::println("Couldn't modify money!");
                 return 3;
             }
-        } else if (strcmp(argv[1], "infammo") == 0) {
+        } else if (cmd == "infammo") {
             if (argc < 3) {
-                printf("Enables/Disables infinite ammo\n");
-                printf("Usage: infammo <on|off>\n");
+                std::println("Enables/Disables infinite ammo");
+                std::println("Usage: infammo <on|off>");
                 return 2;
             }
 
-            if ((strcmp(argv[2], "on") == 0)) {
-                if (Trainer::Weapons::InfiniteAmmo::enable(gta_sa_pid))
-                    printf("Infinite ammo enabled!\n");
+            std::string_view subcmd = argv[2];
+
+            if (subcmd == "on") {
+                if (Trainer::Weapons::InfiniteAmmo::enable(pid))
+                    std::println("Infinite ammo enabled!");
                 else
-                    printf("Infinite ammo already enabled!\n");
-            } else if ((strcmp(argv[2], "off") == 0)) {
-                if (Trainer::Weapons::InfiniteAmmo::disable(gta_sa_pid))
-                    printf("Infinite ammo disabled!\n");
+                    std::println("Infinite ammo already enabled!");
+            } else if (subcmd == "off") {
+                if (Trainer::Weapons::InfiniteAmmo::disable(pid))
+                    std::println("Infinite ammo disabled!");
                 else
-                    printf("Infinite ammo already disabled!\n");
+                    std::println("Infinite ammo already disabled!");
             } else {
-                printf("Enables/Disables infinite ammo\n");
-                printf("Usage: infammo <on|off>\n");
+                std::println("Enables/Disables infinite ammo");
+                std::println("Usage: infammo <on|off>");
                 return 2;
             }
-        } else if (strcmp(argv[1], "dupammo") == 0) {
+        } else if (cmd == "dupammo") {
             if (argc < 3) {
-                printf("Enables/Disables duplicate ammo\n");
-                printf("Usage: dupammo <on|off>\n");
+                std::println("Enables/Disables duplicate ammo");
+                std::println("Usage: dupammo <on|off>");
                 return 2;
             }
 
-            if ((strcmp(argv[2], "on") == 0)) {
-                if (Trainer::Weapons::DuplicateAmmo::enable(gta_sa_pid))
-                    printf("Duplicate ammo enabled!\n");
+            std::string_view subcmd = argv[2];
+
+            if (subcmd == "on") {
+                if (Trainer::Weapons::DuplicateAmmo::enable(pid))
+                    std::println("Duplicate ammo enabled!");
                 else
-                    printf("Duplicate ammo already enabled!\n");
-            } else if ((strcmp(argv[2], "off") == 0)) {
-                if (Trainer::Weapons::DuplicateAmmo::disable(gta_sa_pid))
-                    printf("Duplicate ammo disabled!\n");
+                    std::println("Duplicate ammo already enabled!");
+            } else if (subcmd == "off") {
+                if (Trainer::Weapons::DuplicateAmmo::disable(pid))
+                    std::println("Duplicate ammo disabled!");
                 else
-                    printf("Duplicate ammo already disabled!\n");
+                    std::println("Duplicate ammo already disabled!");
             } else {
-                printf("Enables/Disables duplicate ammo\n");
-                printf("Usage: dupammo <on|off>\n");
+                std::println("Enables/Disables duplicate ammo");
+                std::println("Usage: dupammo <on|off>");
                 return 2;
             }
         }
