@@ -70,7 +70,7 @@ int main(int argc, char* argv[]) {
                     printf("Infinite ammo already disabled!\n");
             } else {
                 printf("Enables/Disables infinite ammo\n");
-                printf("Usage: ammo <on|off>\n");
+                printf("Usage: infammo <on|off>\n");
                 return 2;
             }
         } else if (strcmp(argv[1], "dupammo") == 0) {
@@ -92,7 +92,7 @@ int main(int argc, char* argv[]) {
                     printf("Duplicate ammo already disabled!\n");
             } else {
                 printf("Enables/Disables duplicate ammo\n");
-                printf("Usage: ammo <on|off>\n");
+                printf("Usage: dupammo <on|off>\n");
                 return 2;
             }
         }
