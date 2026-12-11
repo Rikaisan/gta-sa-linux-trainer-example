@@ -1,17 +1,46 @@
 #pragma once
+#include <vector>
 #include <cstdint>
 #include <cstdio>
 #include <cerrno>
+#include <string>
 #include <sys/uio.h>
+#include <stdio.h>
 
 #include "util.hpp"
 
-/*
-    These functions only work on the heap! If we try to overwrite the
-    game's code they will fail. For modifying the game's code, look at
-    `process.cpp`
-*/
 namespace Trainer {
+    struct Perms {
+        bool r = false;
+        bool w = false;
+        bool x = false;
+
+        Perms() = default;
+        Perms(std::string_view from);
+    };
+
+    struct MemMap {
+        uintptr_t start;
+        uintptr_t end;
+        Perms perms;
+        uintptr_t offset;
+        std::string dev;
+        uint64_t inode;
+        std::string pathname;
+        size_t size;
+
+        MemMap(std::istringstream stream);
+    };
+
+    std::vector<MemMap> getMemMaps(pid_t pid);
+    uintptr_t getBaseAddress(pid_t pid);
+
+    /*
+        These functions only work on the heap! If we try to overwrite the
+        game's code they will fail. For modifying the game's code, look at
+        `process.cpp`
+    */
+
     template <typename T>
     T getValue(pid_t pid, uintptr_t location) {
         T read_value;

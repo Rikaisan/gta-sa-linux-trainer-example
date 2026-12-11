@@ -3,6 +3,7 @@ target_sources(
     ${CMAKE_PROJECT_NAME}
     PRIVATE
     main.cpp
+    memory.cpp
     process.cpp
     util.cpp
 )
