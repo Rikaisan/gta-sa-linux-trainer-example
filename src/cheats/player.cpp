@@ -10,9 +10,17 @@ namespace Trainer {
         uintptr_t ARMOR_OFFSET = HEALTH_OFFSET + 0x8;
         
         // Offset from game base
-        uintptr_t PLAYER_POINTER_OFFSET = 0x0077cd98;
         uintptr_t MONEY_OFFSET = 0x0077ce50;
         uintptr_t MONEY_ANIM_OFFSET = MONEY_OFFSET + 0x4;
+
+        /*
+            This address always contains a pointer to the player, you can find this for
+            any game by quite a few different means: lookup `multilevel pointers` online
+            and you will mostly find resources about finding it with dynamic analysis,
+            I however found that for GTA:SA it was much easier to use static analysis
+            with Ghidra to find it.
+        */
+        uintptr_t PLAYER_POINTER_OFFSET = 0x0077cd98;
 
         void printState(pid_t pid) {
             auto baseAddress = getBaseAddress(pid);

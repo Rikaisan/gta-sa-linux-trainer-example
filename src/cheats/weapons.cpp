@@ -56,6 +56,7 @@ namespace Trainer {
         namespace DuplicateAmmo {
             #include "asm/duplicate_ammo.hpp"
 
+            // Offsets from game base
             const uintptr_t JMP_TO_CAVE_OFFSET = 0x003428af;
             const uint8_t ORIGINAL_INSTRUCTIONS[] = { 0x48, 0x89, 0x46, 0x08, 0x8B, 0x46, 0x0C };
 

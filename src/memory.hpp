@@ -19,6 +19,11 @@ namespace Trainer {
         Perms(std::string_view from);
     };
 
+    /*
+        We don't really need all of the fields of the mem map at the moment,
+        but I still like to parse it completely, as we will use the perms if
+        we ever decide to do AOB pattern matching.
+    */
     struct MemMap {
         uintptr_t start;
         uintptr_t end;

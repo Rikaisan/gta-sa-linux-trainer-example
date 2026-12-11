@@ -16,6 +16,7 @@ int main(int argc, char* argv[]) {
 
     pid_t pid = pidResult.value();
 
+    // We could reduce a lot of code here with macros, but I don't want this example project to have over-engineered code.
     if (argc <= 1) {
         std::println("Usage: trainer <dupammo|infammo|imoney|money|state> [options]");
     } else {

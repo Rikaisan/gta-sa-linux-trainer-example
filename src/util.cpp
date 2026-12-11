@@ -25,6 +25,8 @@ namespace Trainer {
         }
     }
 
+    // You can get the pid however you want or pass it as an argument each time,
+    // but I personally use pgrep from the `procps-ng` package (Arch Linux).
     std::optional<pid_t> getTargetPid() {
         FILE* fp = popen("pgrep gta[-_]sa.exe", "r");
         if (fp == NULL) {

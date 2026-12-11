@@ -19,7 +19,7 @@ namespace Trainer {
         stream >> offset;
         stream >> this->dev;
         stream >> this->inode;
-        this->pathname = stream.str();
+        this->pathname = stream.str(); // Consumes the rest of the stream
 
         this->perms = Perms(perms);
         this->offset = std::stoul(offset, 0, 16);
@@ -35,6 +35,7 @@ namespace Trainer {
         auto file = std::ifstream(std::format("/proc/{}/maps", pid));
         std::string line;
         while (std::getline(file, line)) {
+            // There's probably a better way to do this, but we don't need to worry about that for our small application
             maps.push_back(MemMap(std::istringstream(line)));
         }
         return maps;

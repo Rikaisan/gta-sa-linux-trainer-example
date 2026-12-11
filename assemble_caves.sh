@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# The purpose of this script is to compile our assembly code and
+# turn it into a header file that contains the resulting bytes
+# as constants.
+
 ASM_DIR="src/cheats/asm"
 
 create_header_file() {
@@ -11,4 +15,5 @@ create_header_file() {
     nasm "$ASM_DIR/${1}_cave.asm" -o >(echo -e "const uint8_t CAVE[] = {\n$(xxd -iu)\n};\n" >> "$out_file")
 }
 
+# Thanks to the helper function, we just need one line per cave we want to compile!
 create_header_file duplicate_ammo
